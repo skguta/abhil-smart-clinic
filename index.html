@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABHIL SMART CLINIC</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f7fc;color:#183153}
+header{background:#1264b1;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:24px}
+header p{margin:8px 0 0}
+main{max-width:900px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;margin:15px 0;border-radius:14px;box-shadow:0 3px 14px #dce5ef}
+h2{color:#1264b1}
+button{background:#1264b1;color:white;border:0;border-radius:8px;padding:12px 18px;margin:5px;cursor:pointer}
+input{padding:12px;width:100%;margin:8px 0;border:1px solid #ccd8e5;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.tile{background:#eaf3ff;padding:20px;border-radius:12px;text-align:center}
+#dashboard{display:none}
+footer{text-align:center;color:#718096;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>ABHIL SMART CLINIC</h1>
+<p>Dr. Karamchand | East Mehram Nagar, Delhi</p>
+</header>
+
+<main>
+<section class="card" id="login">
+<h2>Clinic Demo</h2>
+<p>Welcome to ABHIL SMART CLINIC</p>
+<p>यह केवल शुरुआती Demo है। इसमें असली मरीजों का डेटा न डालें।</p>
+<button onclick="enterDemo()">Open Demo Dashboard</button>
+</section>
+
+<section id="dashboard">
+<div class="card">
+<h2>Clinic Dashboard</h2>
+<p>नमस्ते! आपका Clinic Dashboard तैयार है।</p>
+<button onclick="setLanguage('hi')">हिंदी</button>
+<button onclick="setLanguage('en')">English</button>
+</div>
+
+<div class="grid">
+<div class="tile">👥<h3 id="patients">Patients</h3><p>Demo Module</p></div>
+<div class="tile">💊<h3 id="medicines">Medicines</h3><p>Demo Module</p></div>
+<div class="tile">🧾<h3 id="billing">Billing</h3><p>Demo Module</p></div>
+<div class="tile">📅<h3 id="appointments">Appointments</h3><p>Demo Module</p></div>
+</div>
+
+<div class="card">
+<h2>Next Step</h2>
+<p>Patient records, medicine inventory और billing को सुरक्षित Firebase database से जोड़ना बाकी है।</p>
+<button onclick="alert('यह अभी Demo है।')">Explore</button>
+<button onclick="location.reload()">Back to Home</button>
+</div>
+</section>
+</main>
+
+<footer>© 2026 ABHIL SMART CLINIC</footer>
+
+<script>
+function enterDemo(){
+ document.getElementById('login').style.display='none';
+ document.getElementById('dashboard').style.display='block';
+}
+function setLanguage(lang){
+ const labels={
+ hi:['मरीज','दवाइयाँ','बिलिंग','अपॉइंटमेंट'],
+ en:['Patients','Medicines','Billing','Appointments']
+ };
+ ['patients','medicines','billing','appointments'].forEach((id,i)=>{
+ document.getElementById(id).textContent=labels[lang][i];
+ });
+}
+</script>
+</body>
+</html>
